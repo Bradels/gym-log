@@ -83,6 +83,7 @@ Use these when suggesting meals or snacks.
 | Splash of full-cream milk (~30 ml) | 20 | 1 g | 2 g | 1 g | 2 g | estimate |
 | John West tuna in springwater, 95 g can | 80 | 19 g | 0 | 1 g | 0 | estimate |
 | Dairy Farmers Protein Smoothie+ 400 ml | 240 | 30 g | 20 g | 4 g | 18 g | protein from label |
+| Dairy Farmers Protein Smoothie, chocolate, 400 ml | 272 | 30 g | 24 g | 6 g | 18.8 g | label (1,140 kJ) |
 | Birds Eye Steamfresh baby potatoes & veg, 200 g steam bag (2 per pack) | 137 | 4.2 g | 17.3 g | 4.5 g | 5 g | label (574 kJ) |
 | Shredded tasty cheese, ~30 g (⅓ cup) | 120 | 7.5 g | 0 | 10 g | 0 | estimate |
 | SunRice jasmine rice cup, 125 g | 200 | 3.5 g | 42 g | 1.5 g | 0 | estimate |
