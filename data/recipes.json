@@ -126,6 +126,16 @@
           "protein_g": 104,
           "carbs_g": 52,
           "fat_g": 12.5
+        },
+        {
+          "id": "480g-potato-herb-protein-rice",
+          "name": "480 g, potato veg & herb, 250 g protein rice",
+          "first_made": "2026-12-01",
+          "changes": "480 g chicken (weighed, one thawed bag), 1 Steamfresh potato, veg & herb bag, 250 g SunRice protein jasmine rice; no cheese.",
+          "kcal": 1085,
+          "protein_g": 130,
+          "carbs_g": 95,
+          "fat_g": 16.5
         }
       ]
     },
