@@ -669,7 +669,7 @@ function renderWeight() {
 
 /* ---------- shared bits ---------- */
 function setText(e) {
-  const w = e.weight == null ? 'Bodyweight' : `${num(toUnit(e.weight, e.unit))} ${esc(unit())}`;
+  const w = !('weight' in e) ? 'Weight not noted' : e.weight == null ? 'Bodyweight' : `${num(toUnit(e.weight, e.unit))} ${esc(unit())}`;
   const reps = e.reps == null ? '' : ` × ${e.reps_assumed ? '~' : ''}${num(e.reps, 0)}`;
   return w + reps;
 }
