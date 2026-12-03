@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <style>
-/* Layout: a summary row, then one card per day (food, training, notes), then the week and the plan.
+/* Layout: a summary row, then a week strip and one day at a time (food, training, notes), then the week and the plan.
    Type: condensed gym-sign display face for headings and numbers, Inter for reading.
    Colour: warm iron-and-chalk neutrals with one bronze accent; good/over states stay semantic. */
 :root {
@@ -254,19 +254,74 @@ button:focus-visible, summary:focus-visible, .bar-row:focus-visible { outline: 2
 .plan-title { font-weight: 700; color: var(--ink); margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.45rem; }
 .plan-title .icon { color: var(--accent-ink); }
 
-/* ── Week strip ── */
-.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; margin-bottom: 1.5rem; }
-.wday { border: 1px solid var(--card-border); border-radius: 12px; padding: 0.75rem 0.3rem; text-align: center; min-height: 112px; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 0; }
-.wday .dname { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); font-weight: 600; }
-.wday .dnum { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1; color: var(--ink-2); }
-.wday.trained { border-color: var(--accent-line); background: var(--accent-soft); }
-.wday.trained .dnum { color: var(--ink); }
-.wday.today { box-shadow: inset 0 0 0 1px var(--accent); }
-.wday .tag { font-size: 0.72rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.25rem; max-width: 100%; }
-.wday .tag .icon { color: var(--accent-ink); }
-.wday .tag > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.wday .wt { font-size: 0.72rem; color: var(--ink-3); display: inline-flex; align-items: center; gap: 0.25rem; }
-.wday .rest { font-size: 0.72rem; color: var(--ink-3); opacity: 0.7; }
+/* ── Week strip (day picker) ── */
+.strip-card { padding: 1.25rem 1.5rem 1.1rem; margin-bottom: 1rem; }
+.strip-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
+.strip-head .card-kicker { margin-bottom: 0.1rem; }
+.strip-title { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; line-height: 1.1; margin: 0; }
+.strip-nav { display: flex; gap: 0.4rem; flex: none; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 10px; flex: none; cursor: pointer; font-size: 1.15rem;
+  border: 1px solid var(--card-border); background: var(--card); color: var(--ink-2);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.icon-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-ink); }
+.icon-btn:disabled { opacity: 0.35; cursor: default; }
+.days7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; }
+.dcell {
+  font: inherit; color: inherit; background: transparent; position: relative; min-width: 0; cursor: pointer;
+  border: 1px solid var(--card-border); border-radius: 12px; padding: 0.6rem 0.15rem 0.7rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.1rem;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.dcell:hover:not(:disabled) { background: var(--hover); border-color: var(--accent-line); }
+.dcell .dname { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); font-weight: 600; }
+.dcell .dnum { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.dcell.today .dname { color: var(--accent-ink); }
+.dcell.today::after { content: ""; position: absolute; top: 7px; right: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.dcell.sel { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.dcell:disabled { cursor: default; opacity: 0.4; }
+.dcell:focus-visible, .nav-btn:focus-visible, .icon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.inds { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; margin-top: 0.5rem; }
+.ind { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.3rem; font-size: 0.95rem; line-height: 1; }
+.em { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-style: normal; }
+.ind.off .em { opacity: 0.22; filter: grayscale(1); }
+.ind .tick {
+  position: absolute; right: -1px; bottom: -3px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--good); color: #fff; box-shadow: 0 0 0 1.5px var(--card);
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ind .tick .icon { width: 8px; height: 8px; stroke-width: 4; }
+.strip-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0.9rem; margin: 0.9rem 0 0; font-size: 0.75rem; color: var(--ink-3); }
+.strip-legend span { display: inline-flex; align-items: center; gap: 0.3rem; white-space: nowrap; }
+.strip-legend .tick { position: static; width: 12px; height: 12px; border-radius: 50%; background: var(--good); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.strip-legend .tick .icon { width: 8px; height: 8px; stroke-width: 4; }
+
+/* ── Day navigation ── */
+.day-nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0 0 1rem; }
+.day-nav.bottom { margin: 0 0 2rem; }
+.nav-btn {
+  font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--ink); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 46px; padding: 0.35rem 0.9rem;
+  border: 1px solid var(--card-border); border-radius: 12px; background: var(--card); text-align: left;
+}
+.nav-btn:hover:not(:disabled) { border-color: var(--accent); }
+.nav-btn .icon { color: var(--accent-ink); font-size: 1.1rem; }
+.nav-btn .lbl { display: flex; flex-direction: column; line-height: 1.2; }
+.nav-btn .lbl small { font-size: 0.72rem; font-weight: 500; color: var(--ink-3); white-space: nowrap; }
+.nav-btn.next { text-align: right; }
+.nav-btn.next .lbl { align-items: flex-end; }
+.nav-btn:disabled { opacity: 0.4; cursor: default; }
+.nav-btn.gone { visibility: hidden; }
+.nav-btn.jump { color: var(--accent-ink); border-color: var(--accent-line); background: var(--accent-soft); min-height: 38px; padding: 0.3rem 0.85rem; }
+.day-stage { position: relative; }
+.day-stage.sliding { overflow: hidden; }
+.day-stage > .log-card { margin-bottom: 1rem; }
+.empty-day { display: flex; gap: 0.85rem; align-items: flex-start; border: 1px dashed var(--card-border); border-radius: 12px; padding: 1.1rem 1.25rem; color: var(--ink-2); }
+.empty-day .icon { color: var(--accent-ink); font-size: 1.3rem; margin-top: 0.15rem; }
+.empty-day p { margin: 0; max-width: 60ch; }
+.empty-day strong { color: var(--ink); }
+.empty-day + .section { margin-top: 2rem; }
 
 /* ── Plan card ── */
 .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; margin-bottom: 1.5rem; }
@@ -310,8 +365,6 @@ summary { cursor: pointer; color: var(--ink-2); }
 .hist td:first-child { white-space: nowrap; color: var(--ink-2); }
 .nw { white-space: nowrap; }
 
-.more { display: block; margin: 0 auto 2rem; font: inherit; font-size: 0.88rem; font-weight: 600; color: var(--accent-ink); background: transparent; border: 1px solid var(--accent-line); border-radius: 10px; padding: 0.55rem 1.25rem; cursor: pointer; }
-.more:hover { background: var(--accent-soft); }
 .fine-print { font-size: 0.8rem; color: var(--ink-3); text-align: center; max-width: 640px; margin: 0 auto; line-height: 1.6; }
 footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.5rem; }
 
@@ -324,9 +377,12 @@ footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.5re
   .bar-row .bar-track { grid-column: 1 / -1; grid-row: 2; height: 14px; }
   .bar-axis { grid-template-columns: 1fr; }
   .bar-axis span { grid-column: 1; }
-  .week { gap: 0.25rem; }
-  .wday { padding: 0.5rem 0.1rem; min-height: 100px; }
-  .wday .u, .wday .tag .icon { display: none; }
+  .strip-card { padding: 1rem 0.75rem 0.9rem; }
+  .strip-head { padding: 0 0.25rem; }
+  .days7 { gap: 0.25rem; }
+  .dcell { border-radius: 10px; padding: 0.5rem 0 0.6rem; }
+  .dcell.today::after { top: 5px; right: 5px; width: 5px; height: 5px; }
+  .ind { width: 1.5rem; }
   .food-table { font-size: 0.82rem; }
   .food-table th, .food-table td { padding-left: 0.35rem; padding-right: 0.35rem; }
   .food-table td:first-child { min-width: 170px; }
@@ -335,8 +391,10 @@ footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.5re
   .kpi { padding: 0.9rem 1rem; }
   .kpi-value { font-size: 1.5rem; }
   .card-title { font-size: 1.3rem; }
+  .strip-title { font-size: 1.25rem; }
+  .nav-btn { padding: 0.35rem 0.7rem; }
 }
-@media (prefers-reduced-motion: reduce) { .tooltip-box { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tooltip-box, .dcell { transition: none; } }
 </style>
 </head>
 <body>
@@ -365,6 +423,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.5re
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM16 11l2 2 4-4"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15zM4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
 </svg>
 
@@ -422,7 +482,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.5re
 <div class="tooltip-box" id="tooltip" role="status" aria-live="polite"></div>
 
 <script>
-const state = { config: {}, entries: [], targets: null, notes: { days: {}, weeks: {} }, recipes: [], range: 'all', view: 'days', showAll: false };
+const state = { config: {}, entries: [], targets: null, notes: { days: {}, weeks: {} }, recipes: [], range: 'all', view: 'days', days: new Map(), day: null };
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ic = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
@@ -435,7 +495,6 @@ const approx = (v, step) => '~' + num(Math.round(v / step) * step, 0);
 const bw1 = v => v == null ? '?' : new Intl.NumberFormat(loc(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(v);
 const KJ = 4.184;
 const DAY = 864e5;
-const DAYS_SHOWN = 7;
 
 /* ---------- theme ---------- */
 const root = document.documentElement;
@@ -496,11 +555,15 @@ async function load() {
     state.targets = targets;
     state.notes = { days: {}, weeks: {}, ...(notes || {}) };
     state.entries = log.filter(e => e && e.time && e.type).sort((a, b) => new Date(a.time) - new Date(b.time));
+    state.days = byDay();
   } catch (err) {
     $('#updated').textContent = 'Could not load the log (' + err.message + ').';
     return;
   }
   if (state.config.title) { $('#title').textContent = state.config.title; document.title = state.config.title; }
+  const asked = parseHash();
+  state.day = clampKey(asked || todayKey());
+  if (asked && asked !== state.day) history.replaceState(null, '', '#' + state.day);
   render();
 }
 
@@ -794,7 +857,22 @@ function renderTraining(sets, cardio, steps, bw, notesE, water, hasFood) {
   return html;
 }
 
+function renderEmptyDay(k) {
+  const isToday = k === todayKey();
+  const dn = state.notes.days[k] || {};
+  const msg = isToday
+    ? '<strong>Nothing logged yet today.</strong> Food, training, steps and weigh-ins show up here a minute or so after each message.'
+    : '<strong>Nothing was logged on this day.</strong> Use Previous and Next, or tap a day in the week above, to see the others.';
+  let html = `<article class="log-card">
+    <div class="card-head"><div><div class="card-kicker">${isToday ? 'Today' : 'No entries'}</div><h2 class="card-title">${esc(longDay(k))}</h2></div>${isToday ? `<div class="head-tags"><span class="pill">${ic('hourglass')}So far today</span></div>` : ''}</div>
+    <div class="empty-day">${ic('calendar')}<p>${msg}</p></div>`;
+  if (dn.notes && dn.notes.length) html += `<div class="section"><p class="section-label">${ic('chat')}Claude's take</p><ul class="notes${dn.callout ? '' : ' tight'}">${dn.notes.map(n => `<li>${n}</li>`).join('')}</ul></div>`;
+  if (dn.callout) html += `<div class="plan"><div class="plan-title">${ic('bulb')}${esc(dn.callout.title)}</div><p>${esc(dn.callout.text)}</p></div>`;
+  return html + '</article>';
+}
+
 function renderDayCard(k, es) {
+  if (!es || !es.length) return renderEmptyDay(k);
   const pick = t => es.filter(e => e.type === t);
   const sets = pick('set'), cardio = pick('cardio'), food = pick('food'), bw = pick('bodyweight'), notesE = pick('note'), steps = pick('steps'), water = pick('water');
   const isToday = k === todayKey();
@@ -835,38 +913,141 @@ function renderDayCard(k, es) {
   return html + '</article>';
 }
 
-function renderDays() {
-  const days = [...byDay().entries()].reverse();
-  const shown = state.showAll ? days : days.slice(0, DAYS_SHOWN);
-  let html = shown.map(([k, es]) => renderDayCard(k, es)).join('');
-  const hidden = days.length - DAYS_SHOWN;
-  if (!state.showAll && hidden > 0) html += `<button class="more" id="show-more">Show ${hidden} older day${hidden > 1 ? 's' : ''}</button>`;
-  return html;
+/* ---------- one day at a time ---------- */
+const earliestKey = () => state.entries.length ? dayKey(state.entries[0].time) : todayKey();
+const addDays = (k, n) => keyFromNum(keyNum(k) + n);
+function clampKey(k) {
+  const t = todayKey(), first = earliestKey();
+  return k > t ? t : k < first ? (first < t ? first : t) : k;
+}
+function parseHash() {
+  const m = /^#(\d{4}-\d{2}-\d{2})$/.exec(location.hash);
+  return m && keyFromNum(keyNum(m[1])) === m[1] ? m[1] : null;
+}
+const reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+const INDICATORS = [
+  ['food', '🍽️', 'Food', es => es.some(e => e.type === 'food')],
+  ['steps', '🚶', 'Steps', es => es.some(e => e.type === 'steps')],
+  ['water', '💧', 'Water', es => es.some(e => e.type === 'water')],
+  ['training', '🏋️', 'Training', es => es.some(e => e.type === 'set' || e.type === 'cardio' || (e.type === 'note' && e.session))],
+  ['weigh', '⚖️', 'Weigh-in', es => es.some(e => e.type === 'bodyweight')],
+];
+const tickBadge = `<span class="tick" aria-hidden="true">${ic('check')}</span>`;
+
+function stripInner() {
+  const keys = weekKeys(state.day), today = todayKey(), first = earliestKey();
+  const thisWeek = keys.includes(today);
+  const range = `${fmtDay(keys[0], { day: 'numeric', month: 'short' })} – ${fmtDay(keys[6], { day: 'numeric', month: 'short' })}`;
+  const prevWeek = clampKey(addDays(state.day, -7)), nextWeek = clampKey(addDays(state.day, 7));
+  const cells = keys.map(k => {
+    const es = state.days.get(k) || [];
+    const off = k > today || k < first;
+    const sel = k === state.day, isToday = k === today;
+    const inds = INDICATORS.map(([id, em, name, test]) => {
+      const on = !off && test(es);
+      const label = on ? `${name} logged` : `No ${name.toLowerCase()} logged`;
+      return `<span class="ind${on ? '' : ' off'}" role="img" aria-label="${label}" title="${label}"><span class="em" aria-hidden="true">${em}</span>${on ? tickBadge : ''}</span>`;
+    }).join('');
+    const title = `${fmtDay(k, { weekday: 'long', day: 'numeric', month: 'long' })}${isToday ? ' (today)' : ''}`;
+    return `<button type="button" class="dcell${sel ? ' sel' : ''}${isToday ? ' today' : ''}" data-go="${k}" data-role="day"
+      aria-pressed="${sel}" title="${esc(title)}"${off ? ' disabled' : ''}>
+      <span class="dname">${esc(fmtDay(k, { weekday: 'short' }))}</span>
+      <span class="dnum">${esc(fmtDay(k, { day: 'numeric' }))}</span>
+      <span class="inds">${inds}</span></button>`;
+  }).join('');
+  const legend = INDICATORS.map(([, em, name]) => `<span><span class="em" aria-hidden="true">${em}</span>${esc(name)}</span>`).join('');
+  return `<div class="strip-head">
+      <div><div class="card-kicker">${thisWeek ? 'This week' : 'Week'}</div><h2 class="strip-title">${esc(range)}</h2></div>
+      <div class="strip-nav">
+        <button type="button" class="icon-btn" data-go="${prevWeek}" data-role="wprev" aria-label="Previous week"${prevWeek < keys[0] ? '' : ' disabled'}>${ic('chev-left')}</button>
+        <button type="button" class="icon-btn" data-go="${nextWeek}" data-role="wnext" aria-label="Next week"${nextWeek > keys[6] ? '' : ' disabled'}>${ic('chev-right')}</button>
+      </div>
+    </div>
+    <div class="days7">${cells}</div>
+    <p class="strip-legend" aria-hidden="true">${legend}<span>${tickBadge}logged</span></p>`;
 }
 
+function navInner() {
+  const k = state.day, today = todayKey();
+  const prev = addDays(k, -1), next = addDays(k, 1);
+  const canPrev = prev >= earliestKey(), canNext = k < today;
+  const short = d => fmtDay(d, { weekday: 'short', day: 'numeric', month: 'short' });
+  return `<button type="button" class="nav-btn prev" data-go="${prev}" data-role="prev"${canPrev ? '' : ' disabled'} aria-label="Previous day, ${esc(longDay(prev))}">${ic('chev-left')}<span class="lbl">Previous<small>${esc(short(prev))}</small></span></button>
+    ${canNext ? `<button type="button" class="nav-btn jump" data-go="${today}" data-role="today">Today</button>` : ''}
+    <button type="button" class="nav-btn next${canNext ? '' : ' gone'}" data-go="${next}" data-role="next"${canNext ? ` aria-label="Next day, ${esc(longDay(next))}"` : ' disabled aria-hidden="true" tabindex="-1"'}><span class="lbl">Next<small>${esc(short(next))}</small></span>${ic('chev-right')}</button>`;
+}
+
+function renderDaysView() {
+  return `<section class="log-card strip-card" id="strip" aria-label="Week">${stripInner()}</section>
+    <nav class="day-nav top" aria-label="Day">${navInner()}</nav>
+    <div class="day-stage" id="stage">${renderDayCard(state.day, state.days.get(state.day))}</div>
+    <nav class="day-nav bottom" aria-label="Day">${navInner()}</nav>`;
+}
+
+let slideToken = 0;
+function go(k, push = true) {
+  k = clampKey(k);
+  if (!k || k === state.day) return;
+  const dir = k > state.day ? 1 : -1;
+  const weekChanged = weekKeys(k)[0] !== weekKeys(state.day)[0];
+  state.day = k;
+  if (push) history.pushState(null, '', '#' + k);
+  if (weekChanged) $('#week-summary') && ($('#week-summary').outerHTML = renderWeekSummary());
+  if (state.view !== 'days' || !$('#stage')) return;
+
+  // Keep focus on the control that was used, so repeated taps and keyboard use keep working.
+  const a = document.activeElement;
+  const role = a && a.dataset ? a.dataset.role : null;
+  const where = a && a.closest ? a.closest('#strip, .day-nav') : null;
+  const whereSel = where ? (where.id ? '#strip' : where.classList.contains('top') ? '.day-nav.top' : '.day-nav.bottom') : null;
+
+  $('#strip').innerHTML = stripInner();
+  document.querySelectorAll('.day-nav').forEach(n => { n.innerHTML = navInner(); });
+  hideTip();
+
+  const stage = $('#stage');
+  const tmp = document.createElement('div');
+  tmp.innerHTML = renderDayCard(k, state.days.get(k));
+  const card = tmp.firstElementChild;
+  const token = ++slideToken;
+  [...stage.children].slice(0, -1).forEach(c => c.remove());
+  const old = stage.lastElementChild;
+  if (!old || reducedMotion() || !card.animate) {
+    stage.replaceChildren(card);
+    stage.classList.remove('sliding');
+  } else {
+    old.getAnimations().forEach(x => x.cancel());
+    old.style.cssText = 'position:absolute;top:0;left:0;right:0;margin:0';
+    old.setAttribute('aria-hidden', 'true');
+    stage.classList.add('sliding');
+    stage.appendChild(card);
+    const opts = { duration: 320, easing: 'cubic-bezier(.22,.7,.2,1)' };
+    old.animate([{ transform: 'translateX(0)', opacity: 1 }, { transform: `translateX(calc(${-dir * 100}% - ${dir * 16}px))`, opacity: 0.3 }], { ...opts, fill: 'forwards' });
+    const anim = card.animate([{ transform: `translateX(calc(${dir * 100}% + ${dir * 16}px))` }, { transform: 'translateX(0)' }], opts);
+    const done = () => { old.remove(); if (token === slideToken) stage.classList.remove('sliding'); };
+    anim.onfinish = done; anim.oncancel = done;
+  }
+  wireBars();
+
+  if (role && whereSel) {
+    const box = $(whereSel);
+    const el = role === 'day' ? $('.dcell.sel', box) : $(`[data-role="${role}"]`, box);
+    const target = el && !el.disabled ? el : $('[data-role]:not(:disabled)', box);
+    if (target) target.focus({ preventScroll: true });
+  }
+  const top = $('#strip').getBoundingClientRect().top;
+  if (top < 0) $('#strip').scrollIntoView({ block: 'start', behavior: reducedMotion() ? 'auto' : 'smooth' });
+}
+const step = n => go(addDays(state.day, n));
+
 /* ---------- week + plan ---------- */
-function renderWeek() {
+// Weekly targets and the week note, for the week of the day being shown.
+function renderWeekSummary() {
   const T = state.targets;
-  const days = byDay();
-  const keys = weekKeys(anchorKey());
+  const days = state.days;
+  const keys = weekKeys(state.day || todayKey());
   const today = todayKey();
-  const cells = keys.map(k => {
-    const es = days.get(k) || [];
-    const sess = es.some(isSession);
-    const sNote = es.find(e => e.type === 'note' && e.session);
-    const sets = es.filter(e => e.type === 'set');
-    const cardio = es.filter(e => e.type === 'cardio');
-    const mins = cardio.reduce((a, c) => a + (c.minutes || 0), 0);
-    const steps = es.filter(e => e.type === 'steps');
-    const bw = es.filter(e => e.type === 'bodyweight');
-    let inner = '';
-    if (sess) inner += `<span class="tag">${ic('dumbbell')}<span>${esc(sNote ? sNote.session : `${sets.length} sets`)}</span></span>`;
-    if (cardio.length) inner += `<span class="tag">${ic('pulse')}<span>${mins ? `${num(mins, 0)}<span class="u">&nbsp;min</span>` : 'Cardio'}</span></span>`;
-    if (steps.length) inner += `<span class="wt">${ic('steps')}<span>${num(Math.max(...steps.map(s => s.steps || 0)) / 1000, 1)}k</span></span>`;
-    if (!sess && !cardio.length && k < today) inner += '<span class="rest">Rest</span>';
-    if (bw.length) inner += `<span class="wt">${ic('scale')}<span>${num(toUnit(bw[bw.length - 1].weight, bw[bw.length - 1].unit))}<span class="u"> ${esc(unit())}</span></span></span>`;
-    return `<div class="wday${sess ? ' trained' : ''}${k === today ? ' today' : ''}"><span class="dname">${esc(fmtDay(k, { weekday: 'short' }))}</span><span class="dnum">${esc(fmtDay(k, { day: 'numeric' }))}</span>${inner}</div>`;
-  }).join('');
   const gymN = keys.filter(k => (days.get(k) || []).some(isSession)).length;
   const range = `${fmtDay(keys[0], { day: 'numeric', month: 'short' })} – ${fmtDay(keys[6], { day: 'numeric', month: 'short' })}`;
   let meters = '';
@@ -881,10 +1062,14 @@ function renderWeek() {
     </div>`;
   }
   const wn = state.notes.weeks[keys[0]];
-  return `<article class="log-card">
-    <div class="card-head"><div><div class="card-kicker">Training</div><h2 class="card-title">Week of ${esc(range)}</h2></div>
+  const sessions = keys.filter(k => (days.get(k) || []).some(isSession)).map(k => {
+    const s = (days.get(k) || []).find(e => e.type === 'note' && e.session);
+    return `${s ? s.session : 'Gym'} (${fmtDay(k, { weekday: 'short' })})`;
+  });
+  return `<article class="log-card" id="week-summary">
+    <div class="card-head"><div><div class="card-kicker">${keys.includes(today) ? 'This week' : 'Week'}</div><h2 class="card-title">Week of ${esc(range)}</h2></div>
       <span class="pill">${ic('dumbbell')}${gymN} gym session${gymN === 1 ? '' : 's'}</span></div>
-    <div class="week">${cells}</div>
+    ${sessions.length ? `<p class="chips">${esc(sessions.join(' · '))}</p>` : ''}
     ${meters}
     ${wn ? `<div class="plan"><div class="plan-title">${ic('repeat')}Rest of the week</div><p>${esc(wn)}</p></div>` : ''}
   </article>`;
@@ -992,10 +1177,8 @@ function renderView() {
     $('#after').innerHTML = renderRecipes() + renderPlan();
     return;
   }
-  view.innerHTML = state.view === 'days' ? renderDays() : renderExercises();
-  $('#after').innerHTML = renderWeek() + renderRecipes() + renderPlan();
-  const more = $('#show-more');
-  if (more) more.addEventListener('click', () => { state.showAll = true; renderView(); });
+  view.innerHTML = state.view === 'days' ? renderDaysView() : renderExercises();
+  $('#after').innerHTML = renderWeekSummary() + renderRecipes() + renderPlan();
   wireBars();
 }
 
@@ -1041,6 +1224,42 @@ $('#view-toggle').addEventListener('click', ev => {
   for (const x of $('#view-toggle').children) x.setAttribute('aria-pressed', String(x === b));
   renderView();
 });
+$('#view').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-go]');
+  if (b && !b.disabled) go(b.dataset.go);
+});
+function fromHash() {
+  const asked = parseHash();
+  const k = clampKey(asked || todayKey());
+  if (location.hash && asked !== k) history.replaceState(null, '', '#' + k);
+  go(k, false);
+}
+window.addEventListener('popstate', fromHash);
+window.addEventListener('hashchange', fromHash);
+document.addEventListener('keydown', ev => {
+  if (state.view !== 'days' || !state.day || ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  if (ev.target.closest && ev.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+  if (ev.key === 'ArrowLeft') { ev.preventDefault(); step(-1); }
+  else if (ev.key === 'ArrowRight') { ev.preventDefault(); step(1); }
+});
+// Swipe: on the day card it moves a day, on the week strip a week. Skips tables that scroll sideways.
+let swipe = null;
+$('#view').addEventListener('touchstart', ev => {
+  swipe = null;
+  if (state.view !== 'days' || ev.touches.length !== 1) return;
+  const sc = ev.target.closest('.table-scroll');
+  if (sc && sc.scrollWidth > sc.clientWidth + 2) return;
+  const t = ev.touches[0];
+  swipe = { x: t.clientX, y: t.clientY, t: Date.now(), week: !!ev.target.closest('#strip') };
+}, { passive: true });
+$('#view').addEventListener('touchend', ev => {
+  if (!swipe) return;
+  const t = ev.changedTouches[0], dx = t.clientX - swipe.x, dy = t.clientY - swipe.y;
+  const s = swipe; swipe = null;
+  if (Math.abs(dx) < 50 || Math.abs(dx) < 1.5 * Math.abs(dy) || Date.now() - s.t > 900) return;
+  const n = dx < 0 ? 1 : -1;
+  if (s.week) go(clampKey(addDays(state.day, 7 * n))); else step(n);
+}, { passive: true });
 let rt;
 window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(renderWeight, 120); });
 
