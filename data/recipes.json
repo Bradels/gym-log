@@ -136,6 +136,16 @@
           "protein_g": 130,
           "carbs_g": 95,
           "fat_g": 16.5
+        },
+        {
+          "id": "350g-potato-herb-no-rice",
+          "name": "350 g, potato veg & herb, no rice",
+          "first_made": "2026-12-04",
+          "changes": "~350 g chicken (not weighed), 1 Steamfresh potato, veg & herb 400 g bag; no rice or cheese. A lighter version for a day that's already heavy.",
+          "kcal": 659,
+          "protein_g": 88,
+          "carbs_g": 36,
+          "fat_g": 15
         }
       ]
     },
