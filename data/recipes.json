@@ -146,6 +146,16 @@
           "protein_g": 88,
           "carbs_g": 36,
           "fat_g": 15
+        },
+        {
+          "id": "300g-green-veg-protein-rice-cheese",
+          "name": "300 g, 2 green veg steam bags, 250 g protein rice, cheese",
+          "first_made": "2026-12-06",
+          "changes": "300 g chicken, 2 × 150 g Steamfresh green veg steam bags, a 250 g SunRice Protein+ jasmine pouch and 30 g tasty cheese.",
+          "kcal": 1004,
+          "protein_g": 105,
+          "carbs_g": 93,
+          "fat_g": 18
         }
       ]
     },
