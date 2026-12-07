@@ -141,11 +141,11 @@
           "id": "350g-potato-herb-no-rice",
           "name": "350 g, potato veg & herb, no rice",
           "first_made": "2026-12-04",
-          "changes": "~350 g chicken (not weighed), 1 Steamfresh potato, veg & herb 400 g bag; no rice or cheese. A lighter version for a day that's already heavy.",
-          "kcal": 659,
-          "protein_g": 88,
-          "carbs_g": 36,
-          "fat_g": 15
+          "changes": "~350 g chicken (not weighed), 1 Steamfresh potato, veg & herb steam bag (200 g); no rice or cheese. A lighter version for a day that's already heavy.",
+          "kcal": 522,
+          "protein_g": 84,
+          "carbs_g": 19,
+          "fat_g": 10.5
         },
         {
           "id": "300g-green-veg-protein-rice-cheese",
@@ -156,6 +156,16 @@
           "protein_g": 105,
           "carbs_g": 93,
           "fat_g": 18
+        },
+        {
+          "id": "510g-potato-veg-protein-rice-cheese",
+          "name": "510 g, baby potato veg bag, 250 g protein rice, cheese",
+          "first_made": "2026-12-07",
+          "changes": "510 g chicken (weighed), 1 Steamfresh baby potatoes & veg steam bag (200 g), a 250 g SunRice Protein+ jasmine pouch and 30 g tasty cheese.",
+          "kcal": 1286,
+          "protein_g": 151,
+          "carbs_g": 103,
+          "fat_g": 26
         }
       ]
     },
