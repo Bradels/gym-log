@@ -166,6 +166,16 @@
           "protein_g": 151,
           "carbs_g": 103,
           "fat_g": 26
+        },
+        {
+          "id": "450g-two-potato-veg-no-rice",
+          "name": "~450 g, 2 potato veg steam bags, no rice",
+          "first_made": "2026-12-08",
+          "changes": "One ~450 g frozen chicken serve, 2 Steamfresh potato veg steam bags (200 g each); no rice or cheese.",
+          "kcal": 769,
+          "protein_g": 111,
+          "carbs_g": 36,
+          "fat_g": 16.5
         }
       ]
     },
