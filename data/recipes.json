@@ -176,6 +176,16 @@
           "protein_g": 111,
           "carbs_g": 36,
           "fat_g": 16.5
+        },
+        {
+          "id": "450g-potato-veg-protein-rice",
+          "name": "~450 g, potato veg bag, 250 g protein rice, no cheese",
+          "first_made": "2026-12-11",
+          "changes": "One ~450 g frozen chicken serve, 1 Steamfresh potato veg steam bag (200 g), a 250 g SunRice Protein+ jasmine pouch; no cheese.",
+          "kcal": 1100,
+          "protein_g": 130,
+          "carbs_g": 102,
+          "fat_g": 14.6
         }
       ]
     },
