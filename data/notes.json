@@ -366,10 +366,21 @@
         "title": "Takeaway",
         "text": "A new low on the scale and a good call at dinner: Nando's chicken and salad instead of nuggets that would have led to more."
       }
+    },
+    "2026-12-13": {
+      "notes": [
+        "<strong>Weigh-in:</strong> 111.8 kg, up 1.2 kg on yesterday's low (likely salt and water from the Nando's and steak dinner). This week's weigh-ins average ~111.9 kg, about 1.4 kg below last week's ~113.4 kg."
+      ],
+      "callout": {
+        "title": "Today",
+        "text": "Daily numbers bounce; the weekly average is what counts, and it's falling. Protein-first meals and plenty of water today."
+      }
     }
   },
   "weeks": {
     "2026-11-16": "Legs on Tuesday and Thursday, so make the next gym session upper body. No cardio logged yet this week; a 30–40 minute walk on Sunday would get one of the two in before the week ends.",
-    "2026-11-23": "New week. Last week had two leg sessions and no cardio. This week: an upper-body session next, two 30–40 minute walks, and 3–4 days of 10,000 steps. Send step counts as you go."
+    "2026-11-23": "New week. Last week had two leg sessions and no cardio. This week: an upper-body session next, two 30–40 minute walks, and 3–4 days of 10,000 steps. Send step counts as you go.",
+    "2026-12-07": "Weigh-ins averaged ~111.9 kg, down ~1.4 kg on the week before, with a low of 110.6 kg on Saturday. One PT session logged (Thursday: row, lunges, chest press) and one 10k step day so far. Peanut butter is off the shopping list after the jar check showed each tablespoon was ~31 g.",
+    "2026-12-14": "New week. Aim for two PT sessions, 3–4 days of 10,000 steps, and weighed peanut butter if it comes back. Move a chicken bag to the fridge each night before a parcel dinner."
   }
 }
