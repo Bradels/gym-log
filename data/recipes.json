@@ -196,6 +196,16 @@
           "protein_g": 118,
           "carbs_g": 102,
           "fat_g": 14
+        },
+        {
+          "id": "500g-potato-veg-coconut-rice-cup",
+          "name": "~500 g, potato veg bag, 1 coconut rice cup",
+          "first_made": "2026-12-14",
+          "changes": "~500 g chicken (not weighed), 1 Steamfresh potato veg steam bag (200 g), one 125 g SunRice coconut rice cup; no cheese. More chicken, less rice.",
+          "kcal": 891,
+          "protein_g": 122,
+          "carbs_g": 55,
+          "fat_g": 17.4
         }
       ]
     },
