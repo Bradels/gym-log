@@ -206,6 +206,16 @@
           "protein_g": 122,
           "carbs_g": 55,
           "fat_g": 17.4
+        },
+        {
+          "id": "400g-potato-veg-half-protein-rice",
+          "name": "~400 g, potato veg bag, 125 g protein rice",
+          "first_made": "2026-12-15",
+          "changes": "~400 g chicken, 1 Steamfresh potato veg steam bag (200 g), half a 250 g SunRice Protein+ pouch; no cheese.",
+          "kcal": 811,
+          "protein_g": 107,
+          "carbs_g": 60,
+          "fat_g": 12.5
         }
       ]
     },
