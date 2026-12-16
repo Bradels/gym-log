@@ -79,6 +79,7 @@ Use these when suggesting meals or snacks.
 |---|---|---|---|---|---|---|
 | YoP Zero yoghurt, 160 g tub (peach & mango, tropical, berry harvest) | 88 | 10.6 g | 9 g | 0.5 g | 8.6 g | label (peach & mango) |
 | Yoplait vanilla bean yoghurt, 160 g tub (6-pack; not Zero) | 130 | 6.6 g | 18.9 g | 3.0 g | 18.3 g | label (547 kJ) |
+| Suntory Boss Coffee mocha, 237 ml can | 95 | 1.9 g | 17.5 g | 1.9 g | 15.3 g | label (396 kJ) |
 | Nescafé Caramel Latte sachet, no added sugar | 72 | 1 g | 12 g | 2 g | 9 g | box energy; macros estimated |
 | Each teaspoon of sugar | 16 | 0 | 4 g | 0 | 4 g | estimate |
 | Splash of full-cream milk (~30 ml) | 20 | 1 g | 2 g | 1 g | 2 g | estimate |
