@@ -441,12 +441,23 @@
         "<strong>Afternoon:</strong> two Lindor balls (label: 156 kcal, 12 g of fat).",
         "<strong>Late afternoon:</strong> a wholegrain wrap with 35 g of peanut butter, weighed (~415 kcal, 22 g of fat).",
         "<strong>Early evening:</strong> another wholegrain wrap with about 100 g of sliced chicken breast (~300 kcal, 26 g of protein), and a Milo mocha sachet with 3 sugars (~109 kcal).",
-        "<strong>So far:</strong> about 2,033 kcal, ~130 g protein, ~234 g carbs and ~58 g fat.",
-        "<strong>Left:</strong> about 770 kcal and <strong>50 g of protein</strong>; fat has about 10–20 g left."
+        "<strong>Later:</strong> another wholegrain wrap with about 100 g of sliced chicken (~300 kcal, 26 g of protein).",
+        "<strong>So far:</strong> about 2,333 kcal, ~156 g protein, ~266 g carbs and ~66 g fat. Dinner not logged yet."
       ],
       "callout": {
         "title": "Dinner",
         "text": "A chicken parcel with about 450 g of chicken breast and a veg bag, no rice or cheese (~630 kcal, ~105 g of protein). That lands the day around 2,660 kcal, with room for a Zero yoghurt or half the rice pouch if still hungry."
+      }
+    },
+    "2026-12-19": {
+      "notes": [
+        "<strong>Breakfast:</strong> two wholegrain wraps with 30 g of peanut butter each, weighed (~765 kcal, ~27 g of protein, ~40 g of fat).",
+        "<strong>So far:</strong> about 764 kcal, ~27 g protein, ~67 g carbs and ~40 g fat.",
+        "<strong>Left:</strong> about 2,040 kcal and <strong>153 g of protein</strong>; fat has about 30–40 g left."
+      ],
+      "callout": {
+        "title": "Next",
+        "text": "Lean, high-protein meals from here: tuna, chicken or Zero yoghurts. Weighing the peanut butter is working."
       }
     }
   },
