@@ -226,6 +226,16 @@
           "protein_g": 96,
           "carbs_g": 19,
           "fat_g": 11
+        },
+        {
+          "id": "450g-potato-veg-no-rice",
+          "name": "~450 g, potato veg bag, no rice",
+          "first_made": "2026-12-18",
+          "changes": "~450 g chicken and 1 Steamfresh potato veg steam bag (200 g); no rice or cheese.",
+          "kcal": 632,
+          "protein_g": 107,
+          "carbs_g": 19,
+          "fat_g": 12
         }
       ]
     },
