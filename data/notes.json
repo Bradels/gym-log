@@ -455,14 +455,15 @@
         "<strong>Breakfast:</strong> two wholegrain wraps with 30 g of peanut butter each, weighed (~765 kcal, ~27 g of protein, ~40 g of fat).",
         "<strong>Snack:</strong> a 35 g Maltesers bar (~192 kcal, 11.6 g of fat).",
         "<strong>Lunch:</strong> a chicken parcel with about 400 g of chicken and a potato veg bag, no rice (~577 kcal, ~96 g of protein), eaten before a potluck so it isn't on an empty stomach.",
-        "<strong>Potluck:</strong> a cut of cheese, a slice of bread with pesto, a small piece of breaded chicken and about 30 g of pork (~505 kcal, rough).",
-        "<strong>So far:</strong> about 2,038 kcal, ~157 g protein, ~133 g carbs and ~92 g fat. Fat is over target.",
-        "<strong>Left:</strong> about 760 kcal and <strong>23 g of protein</strong>; carbs have plenty of room, fat has none."
+        "<strong>Potluck:</strong> a cut of cheese, a slice of bread with pesto, a small piece of breaded chicken, about 30 g of pork, then about 125 g of rice with three scoops of beef rendang (~1,080 kcal in all, rough).",
+        "<strong>So far:</strong> about 2,613 kcal, ~192 g protein, ~178 g carbs and ~118 g fat. Protein is past target; fat is well over.",
+        "<strong>Left:</strong> about 190 kcal. Carbs are still under, so fruit or plain bread would fit if still hungry."
       ],
       "callout": {
         "title": "Potluck",
-        "text": "About 760 kcal left: lean meat, plain bread or crispbreads, fruit and one dessert."
-      }
+        "text": "Protein done. Room for one small dessert or some fruit (~190 kcal), then call it."
+      },
+      "range": "2,450–2,850 kcal"
     }
   },
   "weeks": {
