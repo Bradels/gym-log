@@ -216,6 +216,16 @@
           "protein_g": 107,
           "carbs_g": 60,
           "fat_g": 12.5
+        },
+        {
+          "id": "400g-potato-veg-no-rice",
+          "name": "~400 g, potato veg bag, no rice",
+          "first_made": "2026-12-19",
+          "changes": "~400 g chicken and 1 Steamfresh potato veg steam bag (200 g); no rice or cheese. A lighter meal before a potluck.",
+          "kcal": 577,
+          "protein_g": 96,
+          "carbs_g": 19,
+          "fat_g": 11
         }
       ]
     },
