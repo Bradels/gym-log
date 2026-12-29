@@ -511,5 +511,6 @@
 {"id": "20261229-214200-set", "time": "2026-12-29T21:42:00+11:00", "type": "set", "exercise": "Incline bench press", "weight": 20, "reps": 6, "unit": "kg", "photo": null, "confidence": "high", "notes": "Dumbbells, weight each. Time approximate."},
 {"id": "20261229-214300-set", "time": "2026-12-29T21:43:00+11:00", "type": "set", "exercise": "Incline bench press", "weight": 18, "reps": 10, "unit": "kg", "photo": null, "confidence": "high", "notes": "Dumbbells, weight each. Time approximate."},
 {"id": "20261229-214400-set", "time": "2026-12-29T21:44:00+11:00", "type": "set", "exercise": "Lat pulldown", "weight": 55, "reps": 10, "unit": "kg", "photo": null, "confidence": "high", "notes": "Time approximate."},
-{"id": "20261229-214500-set", "time": "2026-12-29T21:45:00+11:00", "type": "set", "exercise": "Lat pulldown", "weight": 65, "reps": 10, "unit": "kg", "photo": null, "confidence": "high", "notes": "Time approximate."}
+{"id": "20261229-214500-set", "time": "2026-12-29T21:45:00+11:00", "type": "set", "exercise": "Lat pulldown", "weight": 65, "reps": 10, "unit": "kg", "photo": null, "confidence": "high", "notes": "Time approximate."},
+{"id": "20261229-214600-note", "time": "2026-12-29T21:46:00+11:00", "type": "note", "text": "Left shoulder was a bit sore after carrying something heavy yesterday. No pain. Went down to 18 kg on the incline when the left arm started failing, so as not to push it.", "session": "Gym session", "photo": null, "confidence": "high", "notes": "Time approximate."}
 ]
