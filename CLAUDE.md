@@ -102,6 +102,8 @@ numbers, and default to `--confidence low` or `medium`. Put portion assumptions 
 (e.g. "assumed ~1 cup rice"). Pick `meal` from the time of day unless told otherwise.
 Also estimate `sugar_g`. Use label values when a wrapper or box shows them, and say so in `--notes`.
 Give treats a `group` (e.g. `"Chocolate"`) so the page can show their share of the day.
+`"stock_take": true` marks food found missing in a count at home and shared evenly over the days it could have been
+eaten. The page shows it with an amber "stock take" flag and no time. Keep those shares when updating a day's totals.
 
 After logging food, update that day in `data/notes.json`: a few short bullets (`notes`, HTML
 `<strong>` allowed) on the day so far against `data/targets.json` (energy, protein, carbs, fat,
