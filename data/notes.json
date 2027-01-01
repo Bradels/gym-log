@@ -605,11 +605,22 @@
         "<strong>Late morning:</strong> another vanilla yoghurt with a cappuccino sachet and honey (~224 kcal, ~9 g protein).",
         "<strong>Lunch:</strong> a peri-peri chicken parcel with about 600 g of chicken, a bag of veg and extra chilli, no rice (~817 kcal, ~142 g protein).",
         "<strong>After lunch:</strong> a third vanilla yoghurt with a cappuccino sachet and honey, and a Zooper Dooper, to cool down from the chilli (~272 kcal, ~9 g protein).",
-        "<strong>Left:</strong> about 1,260 kcal, <strong>12 g of protein</strong> and ~170 g of carbs."
+        "<strong>Evening:</strong> a substantial amount of party food. What and how much wasn't noted, so ~1,500 kcal is a rough placeholder, flagged as unsure.",
+        "<strong>Day total:</strong> about 3,037 kcal, ~208 g protein, ~280 g carbs and ~106 g fat. Half of the energy is the party food estimate, so the real total could be a few hundred either way. Protein was nearly on target before it."
+      ],
+      "callout": {
+        "title": "Takeaway",
+        "text": "A full leg session and ~168 g of protein by early afternoon, mostly from one big chicken parcel. The evening was party food, probably putting energy a little over target."
+      }
+    },
+    "2027-01-01": {
+      "notes": [
+        "<strong>Late breakfast:</strong> two vanilla yoghurts, three sachet cappuccinos with about 2 tablespoons of honey, and five cream wafers (~747 kcal, ~21 g protein).",
+        "<strong>Left:</strong> about 2,050 kcal, <strong>159 g of protein</strong> and ~185 g of carbs."
       ],
       "callout": {
         "title": "Next meal",
-        "text": "Lunch did nearly all of the day's protein, at ~168 g so far. There's plenty of room for carbs: two tins of tuna with a rice pouch and veg would pass the protein target and put some back after the gym."
+        "text": "Breakfast was mostly carbs, so the next two meals need to carry the protein. Four tins of tuna with a rice pouch and veg gives about 85 g, and a chicken parcel later would cover the rest."
       }
     }
   },
