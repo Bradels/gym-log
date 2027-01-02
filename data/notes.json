@@ -577,7 +577,8 @@
         "<strong>Late:</strong> three tins of tuna and a wholegrain wrap (~430 kcal, ~63 g of protein).",
         "<strong>Biggest item:</strong> a whole 200 g jar of peanut butter, ~1,280 kcal and ~103 g of fat.",
         "<strong>Stock take:</strong> a third of two wraps and a tin of tuna (~153 kcal, ~10 g protein). A count on 31 December found they'd been eaten but not logged. The exact day isn't known, so they're shared evenly over 28 to 30 December.",
-        "<strong>Day total:</strong> about 4,151 kcal, ~240 g protein, ~356 g carbs and ~184 g fat. Protein well over target; energy about 1,250 kcal over."
+        "<strong>Stock take:</strong> a fifth of a vanilla yoghurt (~26 kcal, ~1 g protein). A count on 2 January found one had been eaten but not logged, so it's shared evenly over 29 December to 2 January.",
+        "<strong>Day total:</strong> about 4,177 kcal, ~241 g protein, ~360 g carbs and ~184 g fat. Protein well over target; energy about 1,280 kcal over."
       ],
       "callout": {
         "title": "Takeaway",
@@ -590,7 +591,8 @@
         "<strong>Dinner:</strong> Nando's ½ chicken with a garden salad (~730 kcal, ~87 g protein).",
         "<strong>Later:</strong> a large salted popcorn (~1,000 kcal) and a hot chocolate with two marshmallows (~280 kcal).",
         "<strong>Stock take:</strong> a third of two wraps and a tin of tuna (~153 kcal, ~10 g protein). A count on 31 December found they'd been eaten but not logged. The exact day isn't known, so they're shared evenly over 28 to 30 December.",
-        "<strong>Day total:</strong> about 2,621 kcal, ~140 g protein, ~244 g carbs and ~112 g fat. Energy a little under target; protein about 40 g short; fat about 32 g over, mostly from the popcorn."
+        "<strong>Stock take:</strong> a fifth of a vanilla yoghurt (~26 kcal, ~1 g protein). A count on 2 January found one had been eaten but not logged, so it's shared evenly over 29 December to 2 January.",
+        "<strong>Day total:</strong> about 2,647 kcal, ~141 g protein, ~248 g carbs and ~113 g fat. Energy a little under target; protein about 40 g short; fat about 32 g over, mostly from the popcorn."
       ],
       "callout": {
         "title": "Takeaway",
@@ -606,7 +608,8 @@
         "<strong>Lunch:</strong> a peri-peri chicken parcel with about 600 g of chicken, a bag of veg and extra chilli, no rice (~817 kcal, ~142 g protein).",
         "<strong>After lunch:</strong> a third vanilla yoghurt with a cappuccino sachet and honey, and a Zooper Dooper, to cool down from the chilli (~272 kcal, ~9 g protein).",
         "<strong>Evening:</strong> a substantial amount of party food. What and how much wasn't noted, so ~1,500 kcal is a rough placeholder, flagged as unsure.",
-        "<strong>Day total:</strong> about 3,037 kcal, ~208 g protein, ~280 g carbs and ~106 g fat. Half of the energy is the party food estimate, so the real total could be a few hundred either way. Protein was nearly on target before it."
+        "<strong>Stock take:</strong> a fifth of a vanilla yoghurt (~26 kcal, ~1 g protein). A count on 2 January found one had been eaten but not logged, so it's shared evenly over 29 December to 2 January.",
+        "<strong>Day total:</strong> about 3,063 kcal, ~209 g protein, ~284 g carbs and ~107 g fat. Half of the energy is the party food estimate, so the real total could be a few hundred either way. Protein was nearly on target before it."
       ],
       "callout": {
         "title": "Takeaway",
@@ -619,7 +622,8 @@
         "<strong>Afternoon:</strong> 6 Chicken McNuggets and a large cappuccino (~448 kcal, ~25 g protein).",
         "<strong>Dinner:</strong> four tins of tuna with a 250 g pouch of protein rice (~788 kcal, ~99 g protein).",
         "<strong>Later:</strong> a vanilla yoghurt, a sachet cappuccino with a tablespoon of honey, and two Zooper Doopers (~363 kcal, ~9 g protein).",
-        "<strong>Day total:</strong> about 2,346 kcal, ~153 g protein, ~297 g carbs and ~58 g fat. Energy about 350 kcal under target; protein about 27 g short; carbs just about on target."
+        "<strong>Stock take:</strong> a fifth of a vanilla yoghurt (~26 kcal, ~1 g protein). A count on 2 January found one had been eaten but not logged, so it's shared evenly over 29 December to 2 January.",
+        "<strong>Day total:</strong> about 2,372 kcal, ~154 g protein, ~301 g carbs and ~58 g fat. Energy about 330 kcal under target; protein about 26 g short; carbs just about on target."
       ],
       "callout": {
         "title": "Takeaway",
@@ -629,11 +633,13 @@
     "2027-01-02": {
       "notes": [
         "<strong>So far:</strong> a vanilla yoghurt with a cappuccino sachet mixed in and a teaspoon of honey (~224 kcal, ~9 g protein).",
-        "<strong>Left:</strong> about 2,580 kcal, <strong>171 g of protein</strong> and ~270 g of carbs."
+        "<strong>Afternoon:</strong> a tin of tuna with a little spice (~80 kcal, 19 g protein).",
+        "<strong>Stock take:</strong> a fifth of a vanilla yoghurt (~26 kcal, ~1 g protein). A count on 2 January found one had been eaten but not logged, so it's shared evenly over 29 December to 2 January.",
+        "<strong>Left:</strong> about 2,470 kcal, <strong>151 g of protein</strong> and ~265 g of carbs."
       ],
       "callout": {
         "title": "Next meal",
-        "text": "Make the next meal a protein one. Four tins of tuna with a rice pouch gives about 99 g for ~790 kcal, and a chicken parcel would cover the rest."
+        "text": "Most of the day's protein is still to come. A big chicken parcel with a rice pouch and veg would cover it in one meal, at about 1,320 kcal and 175 g of protein."
       }
     }
   },
